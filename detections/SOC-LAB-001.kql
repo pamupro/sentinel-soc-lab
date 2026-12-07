@@ -1,0 +1,23 @@
+
+// Rule ID: SOC-LAB-001
+// Name: Microsoft Defender Malware Detection
+// Severity: High
+// Data source: Microsoft Defender Antivirus
+// Event ID: 1116
+// Author: Pamuditha Kulathunga
+// Validation date: 2026-12-07
+
+Event
+| where EventLog == "Microsoft-Windows-Windows Defender/Operational"
+| where EventID == 1116
+| extend ThreatName = extract(
+    '<Data Name="Threat Name">([^<]+)</Data>',
+    1, EventData)
+| extend FilePath = extract(
+    '<Data Name="Path">([^<]+)</Data>',
+    1, EventData)
+| extend ProcessName = extract(
+    '<Data Name="Process Name">([^<]+)</Data>',
+    1, EventData)
+| project TimeGenerated, Computer, EventID,
+    ThreatName, FilePath, ProcessName

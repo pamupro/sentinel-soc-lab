@@ -1,0 +1,35 @@
+
+# Credentials and secrets
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*secret*
+*credential*
+OnboardingScript*
+
+# Raw security logs
+*.evtx
+*.log
+*.csv
+*.etl
+
+# Antivirus test files
+*.com
+
+# Private evidence
+private/
+raw-logs/
+unredacted/
+
+# Temporarily exclude screenshots until sanitised
+screenshots/**/*.png
+screenshots/**/*.jpg
+screenshots/**/*.webp
+
+# Operating system files
+Thumbs.db
+Desktop.ini
+.DS_Store
